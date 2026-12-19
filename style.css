@@ -1,0 +1,106 @@
+*{box-sizing:border-box}
+:root{--green:#355e47;--ink:#253b30;--muted:#68766c;--line:#e5e5db;--paper:#fbfaf6}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+[hidden],.symbols{display:none!important}
+h1,h2,ul{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;min-height:44px;border-radius:14px;cursor:pointer;padding:0 14px;font-size:15px;font-weight:600;transition:background-color .18s}
+button:hover{background:#37533c0c}
+button:focus-visible,input:focus,textarea:focus{outline:3px solid #95ac82;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none}
+main{width:min(900px,90%);margin:0 auto;padding:clamp(28px,6vh,75px) 0 24px}
+header,.topline,.actions,.meter,.numbers,h1,h2,footer{display:flex;align-items:center}
+header,.topline{justify-content:space-between}
+h1{font-size:clamp(22px,3vw,28px);letter-spacing:-1px;gap:10px;line-height:1.2}
+h2{font-size:21px;gap:10px}
+#transfer{color:var(--green);padding:0 10px;font-size:14px}
+.hero{position:relative;overflow:hidden;background:#f5f0dc url(./meadow.svg) no-repeat right bottom/56.9% auto;border-radius:28px;margin:30px 0 40px;display:flex;align-items:center;min-height:clamp(230px,26.4vw,264px);padding:30px 5.4%}
+.stats{width:46%}
+#summary{font-size:17px;font-weight:600;color:#50644a;letter-spacing:.04em}
+.numbers{gap:10px;font-weight:600;font-size:17px;color:#627052;margin:12px 0 16px;line-height:1;align-items:baseline}
+#done{font-size:clamp(50px,6.6vw,72px);letter-spacing:-.045em;color:#284731;margin-right:3px}
+.numbers span{font-size:30px}
+.numbers span:first-of-type{font-weight:400;color:#9fa185;font-size:27px}
+#goalEdit{align-self:flex-end;width:44px;padding:0;margin:-6px 0 -6px -7px}
+#goalEdit svg{width:17px}
+.meter{gap:18px;padding-left:6px;color:var(--green);font-variant-numeric:tabular-nums}
+#progress{flex:1;background:#dcdcc3;border-radius:15px;height:12px}
+#fill{width:0;height:100%;background:#527851;border-radius:15px;position:relative;transition:width .45s ease}
+#fill svg{position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:25px;height:25px;fill:#e58258;stroke:#f5f0dc;stroke-width:1.6}
+.meter b{font-size:17px}
+.history{padding:0 4px}
+#count{font:600 14px/24px "Segoe UI",sans-serif;min-width:26px;text-align:center;background:#e9ede3;border-radius:12px;padding:0 7px;color:var(--green)}
+.primary{background:var(--green);color:white;padding:0 21px;border-radius:24px}
+.primary:hover{background:#244832}
+.topline{margin-bottom:16px}
+#empty{flex-direction:column;border:1px dashed #d4d8c9;width:100%;min-height:245px;border-radius:22px;color:#485d49;gap:6px;background:#fffefa}
+#empty:hover{background:#f7f7ee}
+#empty svg{width:116px;height:83px;stroke:none;margin-bottom:9px}
+#empty strong{font-size:17px;font-weight:600}
+#empty span{font-weight:400;font-size:14px;color:var(--muted)}
+ul{list-style:none;overflow:hidden;background:#fffefa;border-radius:20px}
+li+li{border-top:1px solid var(--line)}
+.row{width:100%;padding:20px 22px;gap:16px;text-align:left;justify-content:flex-start;border-radius:0}
+.tick{color:var(--green);background:#eaf0e2;border-radius:50%;display:grid;place-items:center;width:34px;height:34px;flex:none}
+.tick svg{stroke-width:2.5}
+.copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.copy strong{display:block;font-size:17px}
+.copy span{white-space:pre-wrap;display:block;font-size:14px;font-weight:400;margin-top:4px;color:var(--muted)}
+time{font-size:14px;font-weight:400;color:var(--muted)}
+.row>svg{color:#8b968a;width:16px}
+footer{justify-content:center;font-size:13px;color:var(--muted);gap:7px;margin:32px 0 6px}
+footer svg{width:15px}
+dialog{width:min(440px,92%);border:none;border-radius:24px;padding:30px;background:#fffefa;color:var(--ink);box-shadow:0 24px 90px #192d2522}
+dialog::backdrop{background:#1a2e2560}
+dialog h2{margin-bottom:16px;padding-right:36px}
+dialog p{font-size:15px;color:#586959;line-height:1.8}
+label{display:block;font-size:14px;font-weight:600;margin-top:18px}
+input,textarea{display:block;width:100%;min-width:0;min-height:47px;border:1px solid #d9dccf;border-radius:12px;background:white;padding:11px;margin-top:6px;font-size:16px;font-weight:400}
+textarea{resize:vertical}
+.actions{margin-top:24px;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.actions button:not(.primary){border:1px solid var(--line);border-radius:24px}
+.actions #remove{margin-right:auto;color:#a23f2d;border:none}
+#confirm.danger{background:#9b4232}
+.dismiss{position:absolute;right:16px;top:18px;color:var(--muted)}
+#notice{position:fixed;top:18px;left:50%;transform:translateX(-50%);padding:10px 18px;background:var(--ink);color:white;border-radius:14px;font-size:14px;width:max-content;max-width:90%;pointer-events:none}
+#notice:empty{display:none}
+@media(max-width:720px){
+  main{width:92%}
+  .hero{margin:22px 0 30px;min-height:205px;padding:22px 5%}
+  .stats{width:50%}
+  .numbers{gap:6px}
+  .meter{gap:14px}
+  .meter b{font-size:15px}
+  .row{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding:16px}
+  .tick,.row>svg{grid-row:1/3}
+  .row>svg{grid-column:3}
+  time{grid-column:2;font-size:13px}
+  .copy strong{font-size:16px}
+}
+@media(max-width:540px){
+  main{padding-top:17px;width:90%}
+  h1{font-size:20px;gap:6px;letter-spacing:-.85px}
+  h1 img{width:30px;height:30px}
+  #transfer{font-size:13px;gap:5px;padding:0 2px}
+  #transfer svg{width:16px}
+  h2{font-size:19px}
+  .hero{align-items:flex-start;padding:24px 7% 0;min-height:0;height:calc(35vw + 152px);border-radius:22px;background-size:79% auto;margin-top:16px}
+  #summary{font-size:15px}
+  .stats{width:100%}
+  .numbers{margin:7px 0 12px}
+  .numbers span{font-size:23px}
+  #goalEdit{margin-left:-3px}
+  #progress{height:10px}
+  #fill svg{width:22px}
+  .history{padding:0}
+  #empty{min-height:218px}
+  #empty strong{font-size:16px}
+  footer{font-size:12px;margin-top:24px}
+  dialog{padding:24px 20px}
+  .dismiss{top:14px;right:10px}
+  .primary{padding:0 16px;font-size:14px}
+  .topline{margin-bottom:12px}
+}
+@media(max-width:360px){#transfer svg{display:none}h1{font-size:18px}.actions{gap:5px}.actions button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

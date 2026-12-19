@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbfaf6">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Q3 Stats Tracker</title>
+  <link rel="icon" href="./heart.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./model.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1z M14 6l4 4"/></symbol>
+  <symbol id="exchange" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</svg>
+<main>
+  <header>
+    <h1><img src="./heart.svg" width="38" height="38" alt="">Q3 Stats Tracker</h1>
+    <button id="transfer"><svg><use href="#exchange"/></svg>分享与备份</button>
+  </header>
+
+  <section class="hero" aria-labelledby="summary">
+    <div class="stats">
+      <h2 id="summary">我们的进度</h2>
+      <div class="numbers"><strong id="done">0</strong><span>/</span><span id="target">10</span>件
+        <button id="goalEdit" aria-label="修改目标" title="修改目标"><svg><use href="#pen"/></svg></button>
+      </div>
+      <div class="meter">
+        <div id="progress" role="progressbar" aria-label="完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="fill"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 1 13 1 7.5 1 1 9 0 12 5 15 0 23 1 23 7.5 23 13 15 18 12 21Z"/></svg></div>
+        </div>
+        <b id="percent">0%</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="history" aria-labelledby="listTitle">
+    <div class="topline">
+      <h2 id="listTitle">已完成 <span id="count">0</span></h2>
+      <button class="primary" id="add"><svg><use href="#plus"/></svg>记一件</button>
+    </div>
+    <ul id="entries"></ul>
+    <button id="empty">
+      <svg viewBox="0 0 124 86" aria-hidden="true">
+        <ellipse cx="61" cy="75" rx="38" ry="4" fill="#eae7dc"/>
+        <g transform="rotate(-9 60 44)" stroke="#52664d" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M29 35 57 12Q61 9 65 12L93 35V65Q93 70 88 70H34Q29 70 29 65Z" fill="#e3dfbc"/>
+          <rect x="38" y="22" width="46" height="41" rx="4" fill="#fffdf6"/>
+          <path d="M61 45C48 37 53 29 61 35 69 29 74 37 61 45" fill="#e58058" stroke="none"/>
+          <path d="M29 35 61 55 93 35V66Q93 70 88 70H34Q29 70 29 65Z" fill="#ebeccd"/>
+          <path d="M30 68 58 49Q61 47 64 49L92 68" fill="#f7f2d9"/>
+        </g>
+        <path d="m17 29 5 4m4-16 3 7m-19 18 6 1m85 12 5-4m-4 12 8-1" stroke="#99a878" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M94 8q1 10 9 11-8 2-9 11-2-9-9-11 7-1 9-11" fill="#efaf52"/>
+      </svg>
+      <strong>记下我们一起完成的第一件事</strong>
+      <span>比如，一起看了一场日落</span>
+    </button>
+  </section>
+  <footer><svg><use href="#lock"/></svg>仅保存在此浏览器，可手动分享给对方</footer>
+  <noscript>请开启 JavaScript 以保存记录。</noscript>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="entryForm">
+    <h2 id="editorTitle">记一件</h2>
+    <label>一起做了什么？<input id="title" autofocus required maxlength="100" placeholder="比如，一起做了第一顿晚饭" autocomplete="off"></label>
+    <label>完成日期<input id="date" type="date" required min="0001-01-01"></label>
+    <label>备注（选填）<textarea id="note" rows="3" maxlength="800" placeholder="想记住的细节…"></textarea></label>
+    <div class="actions"><button id="remove" type="button">删除</button><button class="primary">保存记录</button></div>
+  </form>
+</dialog>
+<dialog id="goal" aria-labelledby="goalTitle">
+  <form id="goalForm">
+    <h2 id="goalTitle">修改目标</h2>
+    <label>想一起完成多少件事？<input id="amount" type="number" inputmode="numeric" required autofocus min="1" max="9999" step="1"></label>
+    <div class="actions"><button class="primary">保存目标</button></div>
+  </form>
+</dialog>
+<dialog id="backup" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">分享与备份</h2>
+  <p>记录只存在此浏览器。换设备或清除网站数据前，请先导出备份。</p>
+  <p>把文件私下发给对方，在另一台设备上导入合并。两边都有新记录时，再将合并后的文件传回来。文件是明文，请妥善保管。</p>
+  <div class="actions"><button id="load">导入合并</button><button class="primary" id="download">导出备份</button></div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</dialog>
+<dialog id="promptBox" aria-labelledby="ask">
+  <h2 id="ask"></h2>
+  <p id="explain"></p>
+  <div class="actions"><button id="cancel">取消</button><button class="primary" id="confirm"></button></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
