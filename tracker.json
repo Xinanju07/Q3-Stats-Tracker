@@ -1,7 +1,17 @@
 {
   "version": 2,
   "name": "我们的进度",
-  "percent": 0,
-  "history": [],
+  "percent": 1,
+  "history": [
+    {
+      "id": "619cee09-d61f-4648-bf11-27348fdf7597",
+      "at": "2026-12-19T06:50:09.029Z",
+      "type": "adjust",
+      "from": 0,
+      "to": 1,
+      "delta": 1,
+      "reason": "12.18夜 游戏"
+    }
+  ],
   "rewards": []
 }
