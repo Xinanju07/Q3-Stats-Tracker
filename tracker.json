@@ -4,6 +4,12 @@
   "percent": 1,
   "history": [
     {
+      "id": "72c06ce9-edc7-43b6-94c8-3ed1e6d466b0",
+      "at": "2026-12-19T06:51:15.191Z",
+      "type": "reward",
+      "description": "Jellycat 兔"
+    },
+    {
       "id": "c729b04e-988c-4276-9173-550151d1da78",
       "at": "2026-12-19T06:50:22.914Z",
       "type": "rename",
@@ -20,5 +26,12 @@
       "reason": "12.18夜 游戏"
     }
   ],
-  "rewards": []
+  "rewards": [
+    {
+      "id": "72c06ce9-edc7-43b6-94c8-3ed1e6d466b0",
+      "date": "2026-12-18",
+      "description": "Jellycat 兔",
+      "image": "photos/72c06ce9-edc7-43b6-94c8-3ed1e6d466b0.jpg"
+    }
+  ]
 }
