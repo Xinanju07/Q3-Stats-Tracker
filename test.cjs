@@ -1,31 +1,34 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const tracker = require('./model.js');
-const base = tracker.initial();
-const first = {id: '751c475f-49c6-497b-8dce-23a3993b6f6b', updated: 1, date: '2026-07-01', title: 'A', note: ''};
-const second = {...first, id: '051c475f-49c6-497b-8dce-23a3993b6f6b', date: '2026-08-01'};
-const add = (local, ...entries) => tracker.merge(local, {entries}).state;
-const one = add(base, first);
-test('counts, date order and overflow', () => {
-  assert.equal(tracker.summary(base).percent, 0);
-  assert.equal(tracker.summary(one).percent, 10);
-  const both = add({...one, goal: 1}, second);
-  assert.deepEqual(tracker.summary(both), {list: [second,first], percent: 100});
+const initial = {version:2,name:'我们的进度',percent:0,history:[],rewards:[]};
+const adjust = (delta,id) => ({type:'adjust',delta,id,reason:'散步',at:new Date().toISOString()});
+test('positive and negative fractions preserve exact tenths and previous values', () => {
+  let state = tracker.change(initial,adjust(10.1,1));
+  state = tracker.change(state,adjust(-0.2,2));
+  assert.equal(state.percent,9.9);
+  assert.equal(state.history[0].from,10.1);
+  assert.equal(state.history[0].to,9.9);
+  assert.equal(state.history[0].reason,'散步');
+  assert.equal(initial.percent,0);
+  assert.equal(tracker.change(state,adjust(-0.2,2)),state);
 });
-test('independent devices merge without duplicates', () => {
-  const merged = add(one, second);
-  assert.deepEqual(add(merged, first, second), merged);
-  assert.deepEqual(tracker.parse(JSON.stringify(merged)), merged);
-  const changed = add(merged, {...first, updated: 2, title: 'B'});
-  assert.equal(add(changed, first).entries[0].title, 'B');
+test('enforce progress bounds', () => {
+  for (const n of [-1,0,101,NaN]) assert.throws(() => tracker.change(initial,adjust(n,1)));
+  const full = tracker.change(initial,adjust(100,1));
+  assert.throws(() => tracker.change(full,adjust(1,2)));
+  assert.equal(tracker.change(full,adjust(-100,2)).percent,0);
 });
-test('old snapshots do not resurrect removed records', () => {
-  const removed = add(one, {id:first.id, deleted:true, updated:3});
-  assert.deepEqual(tracker.summary(add(removed, first)).list, []);
-  assert.deepEqual(tracker.merge(one, removed).changes, {add:0, edit:0, remove:1});
+test('renaming preserves progress and logs the old name', () => {
+  const next = tracker.change({...initial,percent:65},{id:1,type:'rename',name:'约会计划'});
+  assert.equal(next.name,'约会计划');
+  assert.equal(next.percent,65);
+  assert.equal(next.history[0].from,initial.name);
 });
-test('invalid dates, duplicate IDs and invalid goals are rejected', () => {
-  for (const bad of [{...base, goal:0}, {...one, entries:[first,first]}, {...base, entries:[{...first,date:'2026-02-29'}]}]) {
-    assert.throws(() => tracker.parse(JSON.stringify(bad)));
-  }
+test('past rewards have dates, descriptions and local image paths', () => {
+  const reward = {id:1,type:'reward',description:'A',date:'2026-12-18',image:'photos/051c475f-49c6-497b-8dce-23a3993b6f6b.jpg'};
+  const next = tracker.change(tracker.change(initial,reward),{...reward,id:2,date:'2026-12-17'});
+  assert.equal(next.rewards[0].id,1);
+  assert.equal(next.history.length,2);
+  assert.throws(() => tracker.change(initial,{...reward,image:'https://example.org/a.jpg'}));
 });

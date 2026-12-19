@@ -1,55 +1,47 @@
 'use strict';
-
-// IDs survive a round trip between devices. A deletion retains only its ID and time.
 const tracker = (() => {
-  const initial = () => ({version: 1, goal: 10, entries: []});
-  function validDate(value) {
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
-    const day = new Date(value + 'T00:00:00Z');
-    return Number.isFinite(day.valueOf()) && day.toISOString().slice(0,10) === value;
+  function validate(state) {
+    if (state?.version !== 2 || !state.name?.trim() || !Number.isInteger(state.percent * 10) ||
+        state.percent < 0 || state.percent > 100 || typeof state.percent !== 'number' ||
+        !Array.isArray(state.rewards) || !Array.isArray(state.history)) throw Error('共享数据格式异常，已停止写入。');
+    return state;
   }
-
-  function parse(raw) {
-    const {version, goal, entries} = JSON.parse(raw);
-    if (version !== 1 || !Number.isInteger(goal) || goal < 1 || goal > 9999 ||
-        !Array.isArray(entries)) throw Error('Invalid file');
-    const seen = new Set();
-    const clean = entries.map(({id, updated, deleted, title, date, note}) => {
-      if (typeof id !== 'string' || !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id) ||
-          seen.has(id) || !Number.isSafeInteger(updated) || updated < 1 || updated > 8640000000000000) {
-        throw Error('Invalid record');
+  function change(state, action) {
+    validate(state);
+    if (state.history.some(h => h.id === action.id)) return state;
+    const {id, at, type} = action;
+    const event = {id, at, type};
+    const next = {...state, history: [event, ...state.history]};
+    switch (type) {
+      case 'adjust': {
+        const delta = Math.round(action.delta * 10);
+        if (!Number.isInteger(delta) || !delta || Math.abs(delta) > 1000) throw Error('请输入 0.1 到 100 之间的调整幅度。');
+        const percent = (Math.round(state.percent * 10) + delta) / 10;
+        if (percent > 100 || percent < 0) throw Error('进度范围是 0% 至 100%，请减小调整幅度。');
+        Object.assign(event, {from: state.percent, to: percent, delta: delta/10, reason: action.reason.trim().slice(0,120)});
+        next.percent = percent;
+        break;
       }
-      seen.add(id);
-      if (deleted === true) return {id, updated, deleted};
-      if (typeof title !== 'string' || !title.trim() || title.length > 100 ||
-          typeof note !== 'string' || note.length > 800 || !validDate(date)) throw Error('Invalid content');
-      return {id, updated, title: title.trim(), date, note: note.trim()};
-    });
-    return {version, goal, entries: clean};
-  }
-
-  function merge(local, incoming) {
-    const rows = new Map(local.entries.map(item => [item.id, item]));
-    const changes = {add: 0, edit: 0, remove: 0};
-    for (const item of incoming.entries) {
-      const old = rows.get(item.id);
-      if (old && (old.updated > item.updated ||
-          (old.updated === item.updated && (old.deleted || !item.deleted)))) continue;
-      if (!item.deleted) {
-        if (!old || old.deleted) changes.add++;
-        else changes.edit++;
-      } else if (old && !old.deleted) changes.remove++;
-      rows.set(item.id, item);
+      case 'rename': {
+        const name = action.name.trim();
+        if (!name || name.length > 40 || name === state.name) throw Error('请填写不同的新名称，最多 40 字。');
+        Object.assign(event, {from: state.name, to: name});
+        next.name = name;
+        break;
+      }
+      case 'reward': {
+        const {date, description, image} = action;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !description.trim() || description.length > 500 ||
+            !/^photos\/[0-9a-f-]{36}\.jpg$/.test(image)) throw Error('请检查奖励日期、描述和图片。');
+        event.description = description.trim();
+        next.rewards = [{id, date, description:event.description, image}, ...state.rewards]
+          .sort((a,b) => b.date.localeCompare(a.date));
+        break;
+      }
+      default: throw Error('无法识别的操作。');
     }
-    return {state: {...local, entries: [...rows.values()]}, changes};
+    return next;
   }
-
-  function summary(state) {
-    const list = state.entries.filter(row => !row.deleted)
-      .sort((a,b) => b.date.localeCompare(a.date) || b.updated - a.updated);
-    const percent = list.length >= state.goal ? 100 : Math.floor(100 * list.length / state.goal);
-    return {list, percent};
-  }
-  return {initial, parse, merge, summary};
+  return {validate, change};
 })();
 if (typeof module !== 'undefined') module.exports = tracker;
