@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 5,
+  "percent": 6,
   "history": [
+    {
+      "id": "c0c13b2e-7ddd-48f8-b922-b9179f86f497",
+      "at": "2026-12-20T04:58:16.691Z",
+      "type": "adjust",
+      "from": 5,
+      "to": 6,
+      "delta": 1,
+      "reason": "泡汤达人"
+    },
     {
       "id": "9dd5fda9-67de-48a0-a790-00e0cc0ef99e",
       "at": "2026-12-20T04:58:06.378Z",
