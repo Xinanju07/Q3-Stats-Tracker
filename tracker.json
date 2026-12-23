@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 20,
+  "percent": 26,
   "history": [
+    {
+      "id": "4257b860-d591-40a6-8bf0-9c6cec5a0d1d",
+      "at": "2026-12-23T05:59:28.950Z",
+      "type": "adjust",
+      "from": 20,
+      "to": 26,
+      "delta": 6,
+      "reason": "夜里挑灯看剑"
+    },
     {
       "id": "3cc81dc6-4dce-44eb-90b9-e2f7deed3b7e",
       "at": "2026-12-22T12:01:13.704Z",
