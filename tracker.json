@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 30,
+  "percent": 33,
   "history": [
+    {
+      "id": "a739119e-bc12-4e7a-b831-41b944999090",
+      "at": "2026-12-24T02:40:01.647Z",
+      "type": "adjust",
+      "from": 30,
+      "to": 33,
+      "delta": 3,
+      "reason": "洗碗"
+    },
     {
       "id": "d3e3895f-c059-440e-821c-ef24e7441faa",
       "at": "2026-12-24T02:39:24.023Z",
