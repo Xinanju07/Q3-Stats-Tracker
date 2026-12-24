@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 33,
+  "percent": 35,
   "history": [
+    {
+      "id": "20d74bd8-7c2b-4f3e-9326-fddf62d45bf5",
+      "at": "2026-12-24T23:39:41.485Z",
+      "type": "adjust",
+      "from": 33,
+      "to": 35,
+      "delta": 2,
+      "reason": "切肉+11点半"
+    },
     {
       "id": "a739119e-bc12-4e7a-b831-41b944999090",
       "at": "2026-12-24T02:40:01.647Z",
