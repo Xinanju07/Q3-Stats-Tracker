@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 40,
+  "percent": 41,
   "history": [
+    {
+      "id": "06d9b385-5ca6-4721-ac3b-115cf8f82c68",
+      "at": "2026-12-27T00:52:26.599Z",
+      "type": "adjust",
+      "from": 40,
+      "to": 41,
+      "delta": 1,
+      "reason": "午睡"
+    },
     {
       "id": "1b1c451d-6bb0-4bf9-acb4-af05adf479a6",
       "at": "2026-12-26T02:23:36.862Z",
