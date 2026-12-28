@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 48,
+  "percent": 49,
   "history": [
+    {
+      "id": "5b3bd1c6-708e-41df-a733-d26507f99d73",
+      "at": "2026-12-28T02:27:08.345Z",
+      "type": "adjust",
+      "from": 48,
+      "to": 49,
+      "delta": 1,
+      "reason": "洗发霉的盘子"
+    },
     {
       "id": "9b023242-30fe-4646-bf4c-23e6b50a1aa2",
       "at": "2026-12-28T02:26:54.908Z",
