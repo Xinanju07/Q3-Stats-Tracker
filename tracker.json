@@ -1,8 +1,17 @@
 {
   "version": 2,
   "name": "好宝宝进度",
-  "percent": 55,
+  "percent": 58,
   "history": [
+    {
+      "id": "18b0a7be-2406-4a31-b2a3-940a0cde6e7b",
+      "at": "2026-12-29T01:51:52.750Z",
+      "type": "adjust",
+      "from": 55,
+      "to": 58,
+      "delta": 3,
+      "reason": "Q3的检讨书"
+    },
     {
       "id": "2f2e89ed-82b5-4281-a14a-276f9ea17f13",
       "at": "2026-12-29T01:51:40.229Z",
